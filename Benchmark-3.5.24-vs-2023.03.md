@@ -57,7 +57,7 @@ Negative value means improvement:
 * Difference between measurements: [comparison.csv](https://github.com/AutomatedProcessImprovement/Simod/files/12039115/comparison.csv)
 * Discovery results folder: [results](https://owncloud.ut.ee/owncloud/s/zGEWe92t8MWHwXe)
 
-## Configuration:
+## Configuration
 
 ```yaml
 version: 2
