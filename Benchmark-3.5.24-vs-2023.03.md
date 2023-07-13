@@ -56,3 +56,77 @@ Negative value means improvement:
 * Measurements for both Simod versions: [measurements.csv](https://github.com/AutomatedProcessImprovement/Simod/files/12039219/measurements.csv)
 * Difference between measurements: [comparison.csv](https://github.com/AutomatedProcessImprovement/Simod/files/12039115/comparison.csv)
 * Discovery results folder: [results](https://owncloud.ut.ee/owncloud/s/zGEWe92t8MWHwXe)
+
+## Configuration:
+
+```yaml
+version: 2
+common:
+  train_log_path: <train_event_log>
+  test_log_path: <test_event_log>
+  log_ids:
+    case: case_id
+    activity: activity
+    resource: resource
+    start_time: start_time
+    end_time: end_time
+    enabled_time: enabled_time
+    enabling_activity: enabling_activity
+    available_time: available_time
+    estimated_start_time: estimated_start_time
+    batch_id: batch_instance_id
+    batch_type: batch_instance_type
+  model_path: null
+  num_final_evaluations: 10
+  evaluation_metrics:
+  - THREE_GRAM_DISTANCE
+  - TWO_GRAM_DISTANCE
+  - ABSOLUTE_EVENT_DISTRIBUTION
+  - RELATIVE_EVENT_DISTRIBUTION
+  - CIRCADIAN_EVENT_DISTRIBUTION
+  - ARRIVAL_EVENT_DISTRIBUTION
+  - CYCLE_TIME_DISTRIBUTION
+  clean_intermediate_files: true
+  discover_case_attributes: false
+  discover_prioritization_rules: false
+  discover_batching_rules: false
+preprocessing:
+  multitasking: false
+  enable_time_concurrency_threshold: 0.5
+  concurrency_df: 0.75
+  concurrency_l2l: 0.9
+  concurrency_l1l: 0.9
+control_flow:
+  optimization_metric: three_gram_distance
+  num_iterations: 30
+  num_evaluations_per_iteration: 5
+  gateway_probabilities: discovery
+  mining_algorithm: sm3
+  epsilon: !!python/tuple
+  - 0.1
+  - 1.0
+  eta: !!python/tuple
+  - 0.2
+  - 0.6
+  replace_or_joins:
+  - true
+  - false
+  prioritize_parallelism:
+  - true
+  - false
+resource_model:
+  optimization_metric: circadian_event_distribution
+  num_iterations: 40
+  num_evaluations_per_iteration: 5
+  discovery_type: differentiated_by_resource
+  granularity: !!python/tuple
+  - 15
+  - 60
+  confidence: !!python/tuple
+  - 0.1
+  - 1.0
+  support: !!python/tuple
+  - 0.1
+  - 1.0
+  participation: 0.4
+```
