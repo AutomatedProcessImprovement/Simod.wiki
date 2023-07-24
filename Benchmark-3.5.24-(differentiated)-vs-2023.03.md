@@ -1,4 +1,4 @@
-# Benchmarking results for v3.5.24 against the version in Spring 2023
+# Benchmarking results for v3.5.24 (differentiated resources) against the version in Spring 2023
 
 ## Metric names
 
@@ -60,10 +60,19 @@ Negative value means improvement:
 ## Configuration
 
 ```yaml
-version: 2
+version: 4
 common:
-  train_log_path: <train_event_log>
-  test_log_path: <test_event_log>
+  train_log_path: <train_log_path>
+  test_log_path: <test_log_path>
+  num_final_evaluations: 10
+  evaluation_metrics:
+    - 3_gram_distance
+    - 2_gram_distance
+    - absolute_event_distribution
+    - relative_event_distribution
+    - circadian_event_distribution
+    - arrival_event_distribution
+    - cycle_time_distribution
   log_ids:
     case: case_id
     activity: activity
@@ -71,25 +80,6 @@ common:
     start_time: start_time
     end_time: end_time
     enabled_time: enabled_time
-    enabling_activity: enabling_activity
-    available_time: available_time
-    estimated_start_time: estimated_start_time
-    batch_id: batch_instance_id
-    batch_type: batch_instance_type
-  model_path: null
-  num_final_evaluations: 10
-  evaluation_metrics:
-  - THREE_GRAM_DISTANCE
-  - TWO_GRAM_DISTANCE
-  - ABSOLUTE_EVENT_DISTRIBUTION
-  - RELATIVE_EVENT_DISTRIBUTION
-  - CIRCADIAN_EVENT_DISTRIBUTION
-  - ARRIVAL_EVENT_DISTRIBUTION
-  - CYCLE_TIME_DISTRIBUTION
-  clean_intermediate_files: true
-  discover_case_attributes: false
-  discover_prioritization_rules: false
-  discover_batching_rules: false
 preprocessing:
   multitasking: false
   enable_time_concurrency_threshold: 0.5
@@ -97,36 +87,40 @@ preprocessing:
   concurrency_l2l: 0.9
   concurrency_l1l: 0.9
 control_flow:
-  optimization_metric: three_gram_distance
+  optimization_metric: n_gram_distance
   num_iterations: 30
   num_evaluations_per_iteration: 5
   gateway_probabilities: discovery
-  mining_algorithm: sm3
-  epsilon: !!python/tuple
-  - 0.1
-  - 1.0
-  eta: !!python/tuple
-  - 0.2
-  - 0.6
+  discovery_algorithm: sm3
+  epsilon:
+    - 0.1
+    - 1.0
+  eta:
+    - 0.2
+    - 0.6
   replace_or_joins:
-  - true
-  - false
+    - true
+    - false
   prioritize_parallelism:
-  - true
-  - false
+    - true
+    - false
 resource_model:
   optimization_metric: circadian_event_distribution
   num_iterations: 40
   num_evaluations_per_iteration: 5
-  discovery_type: differentiated_by_resource
-  granularity: !!python/tuple
-  - 15
-  - 60
-  confidence: !!python/tuple
-  - 0.1
-  - 1.0
-  support: !!python/tuple
-  - 0.1
-  - 1.0
-  participation: 0.4
+  resource_profiles:
+    discovery_type: differentiated
+    granularity:
+      - 15
+      - 60
+    confidence:
+      - 0.1
+      - 1.0
+    support:
+      - 0.1
+      - 1.0
+    participation: 0.4
+extraneous_activity_delays:
+  optimization_metric: relative_event_distribution
+  num_iterations: 1
 ```
